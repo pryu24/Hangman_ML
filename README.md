@@ -1,25 +1,58 @@
-HMM-RL Hangman Agent
-This project implements a Hangman agent that uses a Hidden Markov Model (HMM) combined with Reinforcement Learning (RL) to improve its letter guessing strategy.
+🧠 HMM-RL Hangman Agent
 
-Project Structure
-HMM Training: Trains separate HMM models for words of different lengths based on a provided corpus.
-RL Training: Trains a Q-Learning agent to generate sequences of letters that have high likelihood according to the trained HMM models.
-Hangman Simulation: Evaluates the trained HMM-based agent by simulating multiple games of Hangman.
-How to Run
-Upload Corpus: Ensure you have a text file named corpus.txt in your Colab environment. This file should contain a list of words, one word per line, that will be used to train the HMM models.
-Run Notebook Cells: Execute the notebook cells sequentially from top to bottom.
-HMM Details
-Separate HMMs are trained for each word length to capture length-specific letter transition patterns.
-The state space of each HMM corresponds to the vocabulary size.
-Baum-Welch (Forward-Backward) algorithm with scaling is used for training.
-RL Details
-A Q-Learning agent is trained to generate sequences of letters (represented as indices) that maximize the log-likelihood according to the HMM.
-The state of the RL agent is the index of the last generated letter.
-The action is the index of the next letter to generate.
-The reward is based on the log-likelihood of the sequence generated so far.
-Hangman Agent Evaluation
-The HMMAgent uses the trained length-specific HMMs to guess letters.
-For a given Hangman pattern, the agent evaluates the likelihood of filling in the blanks with each possible un-guessed letter.
-The letter that results in the highest hypothetical likelihood for the pattern is chosen as the guess.
-A simple fallback strategy is used if no model is available for a specific word length or if the likelihood calculation doesn't yield a clear best guess.
-The final score is calculated based on the number of wins, wrong guesses, and repeated guesses over a set number of simulated games.
+A Hangman-playing AI that combines Hidden Markov Models (HMM) and Reinforcement Learning (RL) to guess letters intelligently.
+
+⚙️ Project Overview
+
+HMM Training: Trains separate HMMs for each word length using a given corpus to learn letter transition patterns.
+
+RL Training: A Q-Learning agent learns to generate letter sequences that have high likelihood according to the HMMs.
+
+Hangman Simulation: Evaluates the trained agent by simulating games of Hangman.
+
+🧩 How It Works
+🔹 HMM
+
+Each word length has its own model to capture unique transitions.
+
+States correspond to letters in the vocabulary.
+
+Trained using the Baum-Welch (Forward–Backward) algorithm.
+
+🔹 Reinforcement Learning
+
+State: last guessed letter
+
+Action: next letter to guess
+
+Reward: log-likelihood of the generated sequence (from HMM)
+
+Uses ε-greedy policy to balance exploration and exploitation.
+
+🔹 Hangman Agent
+
+Uses HMM likelihoods to pick the next letter that best fits the current pattern.
+
+Falls back to simple guessing if no model exists for that word length.
+
+🚀 How to Run
+
+Upload corpus.txt (one word per line) in Colab.
+
+Run the notebook cells sequentially:
+
+train_hmm_models("corpus.txt")
+train_q_agent()
+evaluate_agent()
+
+
+View performance metrics like win rate and average wrong guesses.
+
+📘 Requirements
+pip install hmmlearn numpy pandas tqdm
+
+💡 Summary
+Component	Purpose
+HMM	Learns letter transition probabilities
+RL (Q-Learning)	Optimizes guessing policy
+Agent	Combines both for intelligent guessing
