@@ -41,9 +41,9 @@ Upload corpus.txt (one word per line) in Colab.
 
 Run the notebook cells sequentially:
 
-train_hmm_models("corpus.txt")
-train_q_agent()
-evaluate_agent()
+1.train_hmm_models("corpus.txt")
+2.train_q_agent()
+3.evaluate_agent()
 
 
 View performance metrics like win rate and average wrong guesses.
